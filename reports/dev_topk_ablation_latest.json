@@ -1,0 +1,41 @@
+{
+  "split": "dev",
+  "question_ids_hash": "751fc7432b7479d3b35679647b454a7f4c1c2a462348831aaddbb3db534e7dc9",
+  "generation_prompt_hash": "bceb420c44bd4d106b313c6d75f46081481b7b9944ea5b62f6261e8aadff6019",
+  "judge_prompt_hash": "19648000ab30b93172c44ec328d3ebfc5118f886ada9d4669d155eae3bb409da",
+  "runs": {
+    "4": {
+      "n": 180,
+      "regression_pass": 33,
+      "answer_pass": 76,
+      "evidence_recall_mean": 0.43972746331236895,
+      "generation_latency_p50_ms": 820.6767921801656,
+      "generation_run_hash": "c7ac1c8d0d3a67a8a6b1386ccc150b7ebe9871cd92359d596185e19a0aa3bbea",
+      "evaluation_hash": "c37f6683d97ada0836b9a86b57c963d058602aa830519273b71cddb35ed4ae8c",
+      "generation_config_hash": "3aa05d6af0eb3e95e9757bc450d4207af07e366ed3b6802e4aabb4676b19b681",
+      "judge_config_hash": "1a15f80c35b87a3a5f94dd07d2de0255f0753b70aef8330382082b709aac0a58"
+    },
+    "6": {
+      "n": 180,
+      "regression_pass": 38,
+      "answer_pass": 88,
+      "evidence_recall_mean": 0.48689727463312366,
+      "generation_latency_p50_ms": 748.4939999412745,
+      "generation_run_hash": "faec5520223b3af86f254d7137b5800b1122a2077be2d643a6778fda6e49ccaf",
+      "evaluation_hash": "731924648665cb3e6e3aad8932d43a19d4954473357c1f5b1d769bcfc3536d86",
+      "generation_config_hash": "bf7e4923b61d0a24ada55d5cf1e6e715df9f07d1239d7c5a6d76f3741a3f75ba",
+      "judge_config_hash": "1a15f80c35b87a3a5f94dd07d2de0255f0753b70aef8330382082b709aac0a58"
+    },
+    "10": {
+      "n": 180,
+      "regression_pass": 39,
+      "answer_pass": 104,
+      "evidence_recall_mean": 0.5759958071278826,
+      "generation_latency_p50_ms": 1308.1858330406249,
+      "generation_run_hash": "521a4840705e27bd0e22cb57c65f6b2ca98e47175de55246e8d12d581c22acc6",
+      "evaluation_hash": "d00f09887f178fbba5fc5a1a707a81585f9061c08aedf7d9a2f4349d229336fd",
+      "generation_config_hash": "baefd0e600969a1bcd46e6dcfd70d32d69415cf3cec3d873e372c5ca8f06f031",
+      "judge_config_hash": "1a15f80c35b87a3a5f94dd07d2de0255f0753b70aef8330382082b709aac0a58"
+    }
+  }
+}

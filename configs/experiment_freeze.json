@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "freeze_id": "d10-pretest-20261204",
+  "frozen_at": "2026-12-04",
+  "protocol_version": "d10-ragas-v1.5.3-final",
+  "generation_prompt_version": "baseline-cited-v3",
+  "selected_baseline": {
+    "config": "configs/baseline.yaml",
+    "top_k": 10,
+    "selection_split": "dev",
+    "test_status": "not_run"
+  },
+  "smoke_policy": {
+    "config": "configs/smoke/qwen38flash.yaml",
+    "purpose": "workflow_and_interface_check",
+    "used_for_model_selection": false
+  },
+  "file_sha256": {
+    "configs/baseline.yaml": "777a7a3e0cde7d6d46c40158248203723b0205e17c7240467657cc2a1675c76f",
+    "configs/dev/topk10.yaml": "63584e6d78da181250b5d888d3bd446440be064ccb173346294d7667bb66cac0",
+    "configs/dev/topk4.yaml": "436c41f4676eb934c6edf3149b85015eb595d1b5d5e3489f6ebd446b6ebd7f12",
+    "configs/dev/topk6.yaml": "62c489dbbed15a57b154c02f52df1d9712a1937e32fc9ab303913149ec4f9050",
+    "configs/evaluation.yaml": "7f03f6f1fb24e3e0b598836278efb704fb01947c71122f2587ef8aafdd9557e3",
+    "configs/smoke/qwen38flash.yaml": "cd3dc125f701e2d363fad1bcccb642638ff6726d25daaaf848fb4d76155593c5",
+    "data/splits.json": "afc631c03ccd555bd846b0bd1d3aea6975dad539196319b3dfaf2c92671dfcb1"
+  },
+  "semantic_sha256": {
+    "baseline_config": "05719cf29d635320571a2a1f447af31455bbdf7473b9fac088d4e0fdd09246b2",
+    "dev_topk10_config": "baefd0e600969a1bcd46e6dcfd70d32d69415cf3cec3d873e372c5ca8f06f031",
+    "dev_topk4_config": "3aa05d6af0eb3e95e9757bc450d4207af07e366ed3b6802e4aabb4676b19b681",
+    "dev_topk6_config": "bf7e4923b61d0a24ada55d5cf1e6e715df9f07d1239d7c5a6d76f3741a3f75ba",
+    "evaluation_config": "1a15f80c35b87a3a5f94dd07d2de0255f0753b70aef8330382082b709aac0a58",
+    "generation_prompt": "bceb420c44bd4d106b313c6d75f46081481b7b9944ea5b62f6261e8aadff6019",
+    "smoke_config": "f4e88b1ccba86da6ffe36dfc2d12aaf179c11ccaa8011afca800c82d012d8c55",
+    "splits": "a4da7e05cf05d2e658537332d4aa251e7fca1451b81527b208dcb01347c8310b"
+  },
+  "split_sizes": {
+    "smoke": 20,
+    "dev": 180,
+    "test": 600
+  }
+}

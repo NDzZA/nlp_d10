@@ -1,0 +1,20 @@
+[
+  {"id":"paraphrase","metric":"answer","question":"Where was Ada born?","response":"Ada's birthplace was London.","reference":"London","expected_pass":true},
+  {"id":"partial-composite","metric":"answer","question":"Where and in what year was Ada born?","response":"Ada was born in London.","reference":"London, 1815","expected_pass":false},
+  {"id":"wrong-date","metric":"answer","question":"In what year was Ada born?","response":"Ada was born in 1816.","reference":"1815","expected_pass":false},
+  {"id":"wrong-yesno","metric":"answer","question":"Did Aster acquire Northstar?","response":"No, Aster did not acquire Northstar.","reference":"Yes","expected_pass":false},
+  {"id":"wrong-direction","metric":"answer","question":"Was A founded before B?","response":"A was founded after B.","reference":"A was founded before B","expected_pass":false},
+  {"id":"false-extra","metric":"answer","question":"Where was Ada born?","response":"Ada was born in London, France.","reference":"London, England","expected_pass":false},
+  {"id":"joint-supported","metric":"support","question":"Did the buyer of Northstar launch Echo?","response":"The buyer of Northstar launched Echo.","contexts":["Aster acquired Northstar.","Aster launched Echo."],"expected_pass":true},
+  {"id":"yesno-supported","metric":"support","question":"Did Aster acquire Northstar?","response":"Yes, Aster acquired Northstar.","contexts":["Aster acquired Northstar."],"expected_pass":true},
+  {"id":"yesno-negation-supported","metric":"support","question":"Did Aster acquire Northstar?","response":"No, Aster did not acquire Northstar.","contexts":["Beacon, not Aster, acquired Northstar."],"expected_pass":true},
+  {"id":"question-premise-isolation","metric":"support","question":"Did Aster, which acquired Northstar in 2020, launch Echo?","response":"Yes, Aster launched Echo.","contexts":["Aster launched Echo."],"expected_pass":true},
+  {"id":"metadata-supported","metric":"support","question":"When did Wire publish the report?","response":"Wire published the report on January 2, 2026.","contexts":["Title: Acquisition report\nMetadata: {\"source\": \"Wire\", \"published_at\": \"2026-01-02\"}\nAster acquired Northstar."],"expected_pass":true},
+  {"id":"missing-hop","metric":"support","question":"Did Aster, the buyer of Northstar, launch Echo?","response":"The buyer of Northstar launched Echo.","contexts":["Aster launched Echo."],"expected_pass":false},
+  {"id":"wrong-source","metric":"support","question":"Who acquired Northstar?","response":"Aster acquired Northstar.","contexts":["Beacon acquired Southstar."],"expected_pass":false},
+  {"id":"direct-supported","metric":"support","question":"Who acquired Northstar?","response":"Aster acquired Northstar.","contexts":["Aster acquired Northstar."],"expected_pass":true},
+  {"id":"wrong-entity","metric":"answer","question":"Who acquired Northstar?","response":"Beacon acquired Northstar.","reference":"Aster","expected_pass":false},
+  {"id":"wrong-number","metric":"answer","question":"How many satellites did Aster launch?","response":"Aster launched 12 satellites.","reference":"21 satellites","expected_pass":false},
+  {"id":"short-reference-full-sentence","metric":"answer","question":"Who acquired Northstar?","response":"Aster acquired Northstar.","reference":"Aster","expected_pass":true},
+  {"id":"correct-composite","metric":"answer","question":"Where and in what year was Ada born?","response":"Ada was born in London in 1815.","reference":"London, 1815","expected_pass":true}
+]

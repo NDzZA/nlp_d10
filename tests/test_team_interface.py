@@ -6,7 +6,7 @@ import pytest
 
 from nlp_final.io import digest, read_json, read_rows
 from nlp_final.models import Run
-from nlp_final.team import write_system_run
+from nlp_final.team import team_config, write_system_run
 
 
 class FakeSystem:
@@ -22,9 +22,17 @@ class FailingSystem:
         raise RuntimeError("local provider detail")
 
 
-def test_teammate_writer_produces_verified_manifest(tmp_path):
+def frozen_split(monkeypatch):
+    monkeypatch.setattr(
+        "nlp_final.team._frozen_split_manifest",
+        lambda: {"smoke": ["q-1"], "dev": ["q-2"], "test": ["q-3"]},
+    )
+
+
+def test_teammate_writer_produces_verified_manifest(tmp_path, monkeypatch):
+    frozen_split(monkeypatch)
     questions = [{"id": "q-1", "query": "Question one?"}]
-    config = {"system": "fake", "version": 1}
+    config = team_config({"system": "fake", "version": 1})
     output = tmp_path / "smoke.jsonl"
     asyncio.run(
         write_system_run(
@@ -34,7 +42,7 @@ def test_teammate_writer_produces_verified_manifest(tmp_path):
             output=output,
             system_id="fake-v1",
             config=config,
-            metadata={"split": "smoke"},
+            split="smoke",
         )
     )
     rows = read_rows(output)
@@ -45,8 +53,10 @@ def test_teammate_writer_produces_verified_manifest(tmp_path):
     assert rows[0]["question"] == "Question one?"
 
 
-def test_teammate_writer_rejects_config_mismatch(tmp_path):
+def test_teammate_writer_rejects_config_mismatch(tmp_path, monkeypatch):
+    frozen_split(monkeypatch)
     questions = [{"id": "q-1", "query": "Question one?"}]
+    config = team_config({"system": "declared"})
     with pytest.raises(ValueError, match="config_hash"):
         asyncio.run(
             write_system_run(
@@ -55,13 +65,15 @@ def test_teammate_writer_rejects_config_mismatch(tmp_path):
                 question_ids=["q-1"],
                 output=tmp_path / "bad.jsonl",
                 system_id="fake-v1",
-                config={"system": "declared"},
+                config=config,
+                split="smoke",
             )
         )
 
 
-def test_teammate_writer_preserves_system_failures_as_rows(tmp_path):
-    config = {"system": "failing"}
+def test_teammate_writer_preserves_system_failures_as_rows(tmp_path, monkeypatch):
+    frozen_split(monkeypatch)
+    config = team_config({"system": "failing"})
     output = tmp_path / "failed.jsonl"
     asyncio.run(
         write_system_run(
@@ -71,9 +83,15 @@ def test_teammate_writer_preserves_system_failures_as_rows(tmp_path):
             output=output,
             system_id="failing-v1",
             config=config,
+            split="smoke",
         )
     )
     row = read_rows(output)[0]
     assert row["answer"] == ""
     assert row["trace"]["system_error"]["type"] == "RuntimeError"
     assert "local provider detail" not in row["trace"]["system_error"]["message"]
+
+
+def test_team_config_defaults_to_topk10_and_allows_explicit_override():
+    assert team_config({"system": "default"})["top_k"] == 10
+    assert team_config({"system": "override", "top_k": 6})["top_k"] == 6

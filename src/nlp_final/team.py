@@ -7,10 +7,11 @@ import re
 import time
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Literal
 
-from nlp_final.config import resolve_path
+from nlp_final.config import PROJECT_ROOT, load_config, resolve_path
 from nlp_final.interfaces import RAGSystem
-from nlp_final.io import PathLike, digest, read_rows, write_json
+from nlp_final.io import PathLike, digest, read_json, read_rows, write_json
 from nlp_final.models import JsonObject, Run
 
 _SYSTEM_ID = re.compile(r"^[a-z0-9]+(?:[-_][a-z0-9]+)*$")
@@ -22,7 +23,28 @@ _RESERVED_MANIFEST_KEYS = {
     "config",
     "config_hash",
     "run_hash",
+    "split",
+    "split_hash",
 }
+SplitName = Literal["smoke", "dev", "test"]
+
+
+def team_config(module_config: JsonObject) -> JsonObject:
+    """Start from the Top-K 10 baseline and apply explicit module overrides."""
+    if not isinstance(module_config, dict) or not module_config:
+        raise ValueError("module_config must be a nonempty JSON object")
+    if "baseline_config_hash" in module_config:
+        raise ValueError("baseline_config_hash is managed by team_config")
+    baseline = load_config("configs/baseline.yaml")
+    return {
+        **baseline,
+        **module_config,
+        "baseline_config_hash": digest(baseline),
+    }
+
+
+def _frozen_split_manifest() -> JsonObject:
+    return read_json(PROJECT_ROOT / "data/splits.json")
 
 
 async def write_system_run(
@@ -33,6 +55,7 @@ async def write_system_run(
     output: PathLike,
     system_id: str,
     config: JsonObject,
+    split: SplitName,
     metadata: JsonObject | None = None,
 ) -> Path:
     """Run a teammate system and write evaluator-compatible JSONL plus a manifest.
@@ -47,6 +70,9 @@ async def write_system_run(
         raise ValueError("question_ids must be nonempty and unique")
     if not isinstance(config, dict) or not config:
         raise ValueError("config must be a nonempty JSON object")
+    splits = _frozen_split_manifest()
+    if split not in {"smoke", "dev", "test"} or question_ids != splits.get(split):
+        raise ValueError("question_ids must exactly match the frozen split and order")
     metadata = dict(metadata or {})
     if _RESERVED_MANIFEST_KEYS & metadata.keys():
         raise ValueError("metadata cannot replace reserved manifest fields")
@@ -77,6 +103,8 @@ async def write_system_run(
         "question_ids": question_ids,
         "config": config,
         "config_hash": config_hash,
+        "split": split,
+        "split_hash": digest(splits),
         **metadata,
     }
     write_json(manifest_path, record)

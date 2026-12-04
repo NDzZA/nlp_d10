@@ -12,6 +12,8 @@ Judge 评测的完整流程。Smoke 成功的最低要求是：
 - 没有因字段、引用 ID 或证据序列化错误导致的系统性失败。
 
 Smoke 不用于模型或参数选择。任何组员新增模块后，都应使用相同 Smoke 划分检查接口。
+组员的正式比较链路通过 `team_config` 默认继承 Dev 选定的 Top-K 10 baseline。
+任何覆盖都必须显式进入配置和 manifest；Smoke、Dev、Test 的 ID 与顺序保持冻结。
 
 ## Stage 2: Judge acceptance
 

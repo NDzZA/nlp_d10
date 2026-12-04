@@ -17,8 +17,9 @@ Retriever、Reranker、Planner、Critic 或完整 RAG System 的稳定接口。
 | Test 600 | 三个系统冻结后进行一次最终评测 | 尚未运行 |
 
 Smoke 是流程和接口检查，不承担参数选择。组员添加或修改模块后，应先在固定
-Smoke 20 上确认系统能生成完整、可评测的输出，再运行 Dev。Test 结果只用于最终
-报告，不得用于调参或修改 Judge。
+Smoke 20 上确认系统能生成完整、可评测的输出，再运行 Dev。组员配置默认继承
+Top-K 10 baseline；如实验需要修改，必须在模块配置中显式覆盖并由 manifest 记录。
+Test 结果只用于最终报告，不得用于调参或修改 Judge。
 
 ## Frozen baseline
 
@@ -183,10 +184,11 @@ python -m nlp_final.cli evaluate \
 - Gold answer 和 Gold evidence 不得进入检索、规划、生成、批评或修复模块；
 - 每道题都必须保留一行输出，系统错误写入 `trace.system_error`，不能静默删除。
 
-`nlp_final.team.write_system_run` 为自定义系统生成 evaluator 可直接读取的 JSONL 和
-manifest。最小示例见 [examples/teammate_system.py](examples/teammate_system.py)，详细协作
-约定见 [docs/team.md](docs/team.md)。组员应使用独立系统 ID 和独立输出目录，避免覆盖
-基线或其他组员的运行记录。
+`nlp_final.team.team_config` 默认继承 Top-K 10 baseline，并允许通过模块配置显式
+覆盖；`write_system_run` 核对 Smoke/Dev/Test 的完整 ID 和顺序，并生成 evaluator
+可直接读取的 JSONL 和 manifest。最小示例见
+[examples/teammate_system.py](examples/teammate_system.py)，详细协作约定见
+[docs/team.md](docs/team.md)。组员应使用独立系统 ID 和独立输出目录。
 
 ## Reproducibility and evaluation boundaries
 

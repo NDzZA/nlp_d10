@@ -14,7 +14,8 @@
 4. Test 600：全部系统冻结后各运行一次。
 
 组员添加 Retriever、Reranker、Planner、Critic、Citation Repair 或完整系统后，先在
-相同 Smoke 20 上完成接口与流程检查，再进入 Dev。Smoke 不用于参数选择。
+相同 Smoke 20 上完成接口与流程检查，再进入 Dev。组员配置通过 `team_config`
+默认继承 Top-K 10 baseline；任何修改必须显式记录。Smoke 不用于参数选择。
 
 ## Shared committed files
 
@@ -61,6 +62,7 @@ pytest -q
 
 - 只接收 `question_id` 和 `question`，不能接收 Gold answer/evidence；
 - 返回 `nlp_final.models.Run`；
+- 通过 `team_config` 默认继承正式 Top-K 10 baseline；
 - 把生成器实际看到的全部证据保存到 `Run.hits`；
 - 保持题目 ID、文本和顺序不变；
 - 使用独立 `system_id`、配置和输出目录；

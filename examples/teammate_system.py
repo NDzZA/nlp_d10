@@ -11,7 +11,7 @@ import time
 from nlp_final.interfaces import Generator, Reranker, Retriever
 from nlp_final.io import digest, read_json
 from nlp_final.models import Hit, JsonObject, Run
-from nlp_final.team import write_system_run
+from nlp_final.team import team_config, write_system_run
 
 
 class RerankedSystem:
@@ -63,5 +63,16 @@ async def save_smoke(system: RerankedSystem, config: JsonObject) -> None:
         output="outputs/systems/reranked-v1/smoke.jsonl",
         system_id="reranked-v1",
         config=config,
-        metadata={"split": "smoke", "split_hash": digest(splits)},
+        split="smoke",
+    )
+
+
+def example_config() -> JsonObject:
+    """Use Top-K 10 by default and record any explicit module overrides."""
+    return team_config(
+        {
+            "system": "reranked-v1",
+            "candidate_k": 50,
+            "reranker": "teammate-model-name",
+        }
     )

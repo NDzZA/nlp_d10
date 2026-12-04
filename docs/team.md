@@ -57,9 +57,14 @@ Display ID 必须从 1 连续分配，并与回答中的引用一致。系统不
 
 ## Standard writer
 
+`nlp_final.team.team_config` 从正式 baseline 创建组员配置，因此默认 Top-K 为 10。
+模块如需改变公共字段，必须显式覆盖；完整最终配置和哈希会写入 manifest。
+
 `nlp_final.team.write_system_run` 负责：
 
 - 固定题目顺序；
+- 核对题目 ID 与指定 Smoke/Dev/Test 完整清单完全一致；
+- 默认使用 Top-K 10 baseline，并记录任何显式覆盖；
 - 防止覆盖已有输出；
 - 检查 `Run` 类型和题目身份；
 - 检查声明配置与 `Run.config_hash` 一致；
@@ -69,6 +74,14 @@ Display ID 必须从 1 连续分配，并与回答中的引用一致。系统不
 示例：
 
 ```python
+system_config = team_config(
+    {
+        "system": "hybrid-v1",
+        "candidate_k": 50,
+        "hybrid_weight": 0.5,
+    }
+)
+
 await write_system_run(
     system,
     questions=questions,
@@ -76,7 +89,7 @@ await write_system_run(
     output="outputs/systems/hybrid-v1/smoke.jsonl",
     system_id="hybrid-v1",
     config=system_config,
-    metadata={"split": "smoke", "split_hash": digest(splits)},
+    split="smoke",
 )
 ```
 
@@ -110,8 +123,10 @@ outputs/systems/
 6. 将选中的系统配置冻结并记录哈希；
 7. 全组确认后运行一次 Test 600。
 
-Smoke 只证明系统和 evaluator 可以协同运行，不用来比较或选择模型。关闭新增模块时，
-组员系统应能复现 A0 的输入输出契约；不要求内部实现与 `Pipeline` 相同。
+Smoke 只证明系统和 evaluator 可以协同运行，不用来比较或选择模型。组员在 Smoke、
+Dev、Test 三个阶段默认使用同一个 Top-K 10 baseline；需要改变时必须显式写入配置。
+关闭新增模块时，组员系统应能复现 A0 的输入输出契约；不要求内部实现与
+`Pipeline` 相同。
 
 ## Pull request checklist
 

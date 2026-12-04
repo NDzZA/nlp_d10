@@ -22,7 +22,7 @@ class BaselineConfig(BaseModel):
     embedding: str = "BAAI/bge-base-en-v1.5"
     chunk_tokens: int = Field(default=256, gt=0)
     overlap_tokens: int = Field(default=32, ge=0)
-    top_k: int = Field(default=6, gt=0)
+    top_k: int = Field(default=10, gt=0)
     provider: Literal["deepseek", "dashscope"] = "dashscope"
     model: str = Field(min_length=1)
     thinking: Literal["disabled"] = "disabled"

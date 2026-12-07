@@ -1,0 +1,18 @@
+{
+  "version": "c-evidence-review-v2",
+  "development_split": "dev",
+  "development_size": 180,
+  "variants": {
+    "c0": {"critic": false, "citation_repair": false},
+    "c1": {"critic": true, "citation_repair": false},
+    "c2": {"critic": false, "citation_repair": true},
+    "c3": {"critic": true, "citation_repair": true}
+  },
+  "selection_policy": "Among variants with at least C0's Answer PASS count, maximize strict regression PASS count; ties prefer fewer enabled modules, then lower mean C latency. If no variant improves strict PASS without reducing Answer PASS, retain C0.",
+  "selection_excludes": ["test_outputs", "smoke_quality_scores"],
+  "primary_metrics": ["strict_regression_pass_over_all", "answer_pass_over_all"],
+  "secondary_metrics": ["groundedness", "citation_pass", "unresolved", "component_errors", "latency", "api_usage"],
+  "test_variants_planned": ["c0", "c1", "c2", "c3"],
+  "cumulative_api_budget_cny": 100,
+  "test_gate": "Dev results and C implementation/configuration must be frozen before Test source records are opened. Coordinate the final team Test freeze before a Test run."
+}

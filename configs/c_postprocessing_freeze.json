@@ -1,0 +1,72 @@
+{
+  "status": "frozen",
+  "version": "c-evidence-review-v2",
+  "created_at": "2026-12-07T14:49:25.397257+00:00",
+  "selected_variant": "c0",
+  "test_variants": [
+    "c0",
+    "c1",
+    "c2",
+    "c3"
+  ],
+  "team_test_coordination": "all_systems_frozen_confirmed",
+  "selection_policy": "Among variants with at least C0's Answer PASS count, maximize strict regression PASS count; ties prefer fewer enabled modules, then lower mean C latency. If no variant improves strict PASS without reducing Answer PASS, retain C0.",
+  "prompt_hashes": {
+    "critic": "116c578b3bf8f4aa41c63efe378a88690e8a56f456fb699f39235e386945793d",
+    "repair": "ed3684c05c3a625607b68e1f367d8f7b343a50b0ac42d36db1e3b0b7ea81dad2"
+  },
+  "source_sha256": {
+    "src/c_postprocessing/audit.py": "4e385c273957dd287a490f64638a006ac3c61b9b9113720afbd0809862147a57",
+    "src/c_postprocessing/components.py": "b163d1bf8f62de5f349ae97df0e24c26ed2225f9ed970243a704c8feff0d8398",
+    "src/c_postprocessing/freeze.py": "cffb1b6ea89e8dfdcea60f9d3a236a51a38eaa8eba44f0c08b5936d8b58a1c9d",
+    "src/c_postprocessing/prompts.py": "6e0f4b3726a00db813a58cc83d2f87beec0d1383308e625da80807f1f47bf66d",
+    "src/c_postprocessing/provider.py": "b576ec58487c28c46de254cecc76d0a33653425742d1a31ea41b0efa1aee6139",
+    "src/c_postprocessing/report.py": "b0d8f5b666810f23b051b511085e4422a555e61464969b09b874697e367b890c",
+    "src/c_postprocessing/runner.py": "7d4d24d25e1837c90d7920d76ee7e279454f9991632019b563db5e3ca75b09bb",
+    "src/c_postprocessing/__init__.py": "87b5dd3785d97c48aa5cdb620f95c1d2de5c565da624e76ef85aeff2525d7418",
+    "configs/c_postprocessing_plan.json": "5eca3ebfa2f665b1b52e3fa16f7515574e9c758d2206b3b48bcc26378bd50088"
+  },
+  "dev_result_sha256": "471652d97171b85f143f10317d5c3f01fd4f6855d0912351fed8c8e0ed1c800b",
+  "dev_generation_manifests": {
+    "c0": "4b74373ed39de7c23f836ab5335210c4d34f83a6d378b827f896f26d36e60375",
+    "c1": "abb288e2572a94912f36ae32fe34751f098f701f8344b3b116ca0c87b328d17a",
+    "c2": "909e92dc8a3de6741d2a312874235639b77dfb73b7393e74c37bbd08e794ab13",
+    "c3": "b09b11da2e8ce4ae0998c68e834c16a92b6f4fe7624e881296fdd7b892a0f0ef"
+  },
+  "dev_evaluation_manifests": {
+    "c0": "0cbae335585393590cedd3431ded5827637e8442b28e00965e71dab3d40a9ae1",
+    "c1": "366afe221d04f3361f091c7b1c9d2360fc0984c5681acede88befbbde19ed06a",
+    "c2": "406cf8839b5dc345a278feee8ce780da41b22584ad7d10c325d098343ac5b707",
+    "c3": "4dc8d4fcf18b449b051adf70fc262d7e596d94a75c538227e1f80d02c30aa45e"
+  },
+  "dev_counts": {
+    "c0": {
+      "answer_pass": 104,
+      "strict_pass": 40,
+      "strict_unresolved": 0,
+      "stage_errors": 0
+    },
+    "c1": {
+      "answer_pass": 106,
+      "strict_pass": 40,
+      "strict_unresolved": 0,
+      "stage_errors": 2
+    },
+    "c2": {
+      "answer_pass": 100,
+      "strict_pass": 40,
+      "strict_unresolved": 0,
+      "stage_errors": 1
+    },
+    "c3": {
+      "answer_pass": 106,
+      "strict_pass": 40,
+      "strict_unresolved": 0,
+      "stage_errors": 2
+    }
+  },
+  "baseline_freeze_sha256": "3c62ede3b325d60fd2dfcc3ca5de45d8e2bceaa4a02f3ea6b6cde43ad13d0683",
+  "test_outputs_read_for_selection": false,
+  "team_confirmation_source": "User confirmed all systems frozen in this chat before Test access",
+  "team_confirmation_at": "2026-12-07T14:50:44.034396+00:00"
+}

@@ -1,0 +1,24 @@
+{
+  "historical_source_commit": "425753891132e63fa034cc015f6d64261444d725",
+  "historical_test": {
+    "answer_pass": 349,
+    "strict_pass": 133,
+    "cache_enabled": false
+  },
+  "current_test_c0": {
+    "answer_pass": 349,
+    "strict_pass": 126,
+    "cache_enabled": true
+  },
+  "historical_dev": {
+    "answer_pass": 104,
+    "strict_pass": 39
+  },
+  "current_dev_c0": {
+    "answer_pass": 104,
+    "strict_pass": 40
+  },
+  "same_judge_config_hash": "1a15f80c35b87a3a5f94dd07d2de0255f0753b70aef8330382082b709aac0a58",
+  "same_judge_prompt_hash": "19648000ab30b93172c44ec328d3ebfc5118f886ada9d4669d155eae3bb409da",
+  "interpretation": "Compare modules within the current shared-cache evaluation round, not by subtracting historical scores."
+}

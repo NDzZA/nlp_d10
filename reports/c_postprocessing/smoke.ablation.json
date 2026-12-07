@@ -1,0 +1,415 @@
+{
+  "split": "smoke",
+  "variants": {
+    "c0": {
+      "n": 20,
+      "regression": {
+        "pass": 3,
+        "unresolved": 0,
+        "fail": 17,
+        "lower": 0.15,
+        "upper": 0.15
+      },
+      "answer": {
+        "mean": 0.5,
+        "score_n": 20,
+        "PASS": 10,
+        "FAIL": 10,
+        "UNRESOLVED": 0,
+        "N/A": 0
+      },
+      "answer_accuracy_diagnostic": {
+        "mean": 0.75,
+        "score_n": 10,
+        "PASS": 6,
+        "FAIL": 4,
+        "UNRESOLVED": 0,
+        "N/A": 10
+      },
+      "groundedness": {
+        "mean": 0.6178571428571429,
+        "score_n": 10,
+        "PASS": 4,
+        "FAIL": 6,
+        "UNRESOLVED": 0,
+        "N/A": 10
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "score_n": 8,
+        "PASS": 8,
+        "FAIL": 0,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "citation_correctness": {
+        "mean": 0.7604166666666666,
+        "score_n": 8,
+        "PASS": 3,
+        "FAIL": 5,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "citation_completeness": {
+        "mean": 0.35833333333333334,
+        "score_n": 10,
+        "PASS": 1,
+        "FAIL": 9,
+        "UNRESOLVED": 0,
+        "N/A": 10
+      },
+      "citation_pass": {
+        "mean": null,
+        "score_n": 0,
+        "PASS": 1,
+        "FAIL": 9,
+        "UNRESOLVED": 0,
+        "N/A": 10
+      },
+      "evidence_recall": {
+        "mean": 0.4675925925925926,
+        "score_n": 18,
+        "PASS": 5,
+        "FAIL": 13,
+        "UNRESOLVED": 0,
+        "N/A": 2
+      },
+      "latency_ms": {
+        "mean": 1111.5079541574232,
+        "p50": 915.1546671055257,
+        "p95": 2129.5228339731693
+      },
+      "components": {
+        "changed_answers": 0,
+        "stage_errors": 0,
+        "actions": {},
+        "mean_c_latency_ms": 0.0,
+        "incremental_api_calls_in_generation": 0,
+        "cached_stages": 0
+      },
+      "provenance": {
+        "run_hash": "2f86ad9b78b6b34746845386af7305350b1738cdfc28a1d8b6d5e0c7ce8fff7c",
+        "evaluation_hash": "9d87bb54a1aec901f54c2087b1871a712944511988bfd9cfdf8ad144f4467c91",
+        "judge_prompt_hash": "19648000ab30b93172c44ec328d3ebfc5118f886ada9d4669d155eae3bb409da",
+        "config_hash": "1a15f80c35b87a3a5f94dd07d2de0255f0753b70aef8330382082b709aac0a58"
+      },
+      "paired_vs_c0": {
+        "strict_gains": 0,
+        "strict_losses": 0,
+        "answer_gains": 0,
+        "answer_losses": 0
+      }
+    },
+    "c1": {
+      "n": 20,
+      "regression": {
+        "pass": 3,
+        "unresolved": 0,
+        "fail": 17,
+        "lower": 0.15,
+        "upper": 0.15
+      },
+      "answer": {
+        "mean": 0.5,
+        "score_n": 20,
+        "PASS": 10,
+        "FAIL": 10,
+        "UNRESOLVED": 0,
+        "N/A": 0
+      },
+      "answer_accuracy_diagnostic": {
+        "mean": 0.8333333333333334,
+        "score_n": 9,
+        "PASS": 6,
+        "FAIL": 3,
+        "UNRESOLVED": 0,
+        "N/A": 11
+      },
+      "groundedness": {
+        "mean": 0.6865079365079365,
+        "score_n": 9,
+        "PASS": 4,
+        "FAIL": 5,
+        "UNRESOLVED": 0,
+        "N/A": 11
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "score_n": 8,
+        "PASS": 8,
+        "FAIL": 0,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "citation_correctness": {
+        "mean": 0.7604166666666666,
+        "score_n": 8,
+        "PASS": 3,
+        "FAIL": 5,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "citation_completeness": {
+        "mean": 0.39814814814814814,
+        "score_n": 9,
+        "PASS": 1,
+        "FAIL": 8,
+        "UNRESOLVED": 0,
+        "N/A": 11
+      },
+      "citation_pass": {
+        "mean": null,
+        "score_n": 0,
+        "PASS": 1,
+        "FAIL": 8,
+        "UNRESOLVED": 0,
+        "N/A": 11
+      },
+      "evidence_recall": {
+        "mean": 0.4675925925925926,
+        "score_n": 18,
+        "PASS": 5,
+        "FAIL": 13,
+        "UNRESOLVED": 0,
+        "N/A": 2
+      },
+      "latency_ms": {
+        "mean": 3515.584259157322,
+        "p50": 1957.7428749944374,
+        "p95": 4925.566766954034
+      },
+      "components": {
+        "changed_answers": 1,
+        "stage_errors": 1,
+        "actions": {
+          "KEEP": 18,
+          "ERROR_KEEP_PREVIOUS": 1,
+          "ABSTAIN": 1
+        },
+        "mean_c_latency_ms": 2404.0763049998986,
+        "incremental_api_calls_in_generation": 19,
+        "cached_stages": 0
+      },
+      "provenance": {
+        "run_hash": "95bca75ceeb0d282328dca037b79e952d480cfbceb7389c5fdbe367469ad23d7",
+        "evaluation_hash": "4730c5e25fbd6c70fcaea1d56c06d3f1de73879b53106a1ab7267abee34896a8",
+        "judge_prompt_hash": "19648000ab30b93172c44ec328d3ebfc5118f886ada9d4669d155eae3bb409da",
+        "config_hash": "1a15f80c35b87a3a5f94dd07d2de0255f0753b70aef8330382082b709aac0a58"
+      },
+      "paired_vs_c0": {
+        "strict_gains": 0,
+        "strict_losses": 0,
+        "answer_gains": 0,
+        "answer_losses": 0
+      }
+    },
+    "c2": {
+      "n": 20,
+      "regression": {
+        "pass": 3,
+        "unresolved": 0,
+        "fail": 17,
+        "lower": 0.15,
+        "upper": 0.15
+      },
+      "answer": {
+        "mean": 0.5,
+        "score_n": 20,
+        "PASS": 10,
+        "FAIL": 10,
+        "UNRESOLVED": 0,
+        "N/A": 0
+      },
+      "answer_accuracy_diagnostic": {
+        "mean": 0.9375,
+        "score_n": 8,
+        "PASS": 6,
+        "FAIL": 2,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "groundedness": {
+        "mean": 0.7723214285714286,
+        "score_n": 8,
+        "PASS": 4,
+        "FAIL": 4,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "score_n": 8,
+        "PASS": 8,
+        "FAIL": 0,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "citation_correctness": {
+        "mean": 0.7604166666666666,
+        "score_n": 8,
+        "PASS": 3,
+        "FAIL": 5,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "citation_completeness": {
+        "mean": 0.44791666666666663,
+        "score_n": 8,
+        "PASS": 1,
+        "FAIL": 7,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "citation_pass": {
+        "mean": null,
+        "score_n": 0,
+        "PASS": 1,
+        "FAIL": 7,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "evidence_recall": {
+        "mean": 0.4675925925925926,
+        "score_n": 18,
+        "PASS": 5,
+        "FAIL": 13,
+        "UNRESOLVED": 0,
+        "N/A": 2
+      },
+      "latency_ms": {
+        "mean": 1656.251839157403,
+        "p50": 1480.6488749945856,
+        "p95": 3600.6752339726518
+      },
+      "components": {
+        "changed_answers": 2,
+        "stage_errors": 0,
+        "actions": {
+          "KEEP": 8,
+          "SKIP_REFUSAL": 10,
+          "ABSTAIN": 2
+        },
+        "mean_c_latency_ms": 544.7438849999799,
+        "incremental_api_calls_in_generation": 10,
+        "cached_stages": 0
+      },
+      "provenance": {
+        "run_hash": "2ce11a7f00515070d726f203db4bdc68c78c2915ae433197beece03d29bbb725",
+        "evaluation_hash": "ae550a8ead93e9321d42040665a1c245978be78f8508b7c684015934ee7e2445",
+        "judge_prompt_hash": "19648000ab30b93172c44ec328d3ebfc5118f886ada9d4669d155eae3bb409da",
+        "config_hash": "1a15f80c35b87a3a5f94dd07d2de0255f0753b70aef8330382082b709aac0a58"
+      },
+      "paired_vs_c0": {
+        "strict_gains": 0,
+        "strict_losses": 0,
+        "answer_gains": 0,
+        "answer_losses": 0
+      }
+    },
+    "c3": {
+      "n": 20,
+      "regression": {
+        "pass": 3,
+        "unresolved": 0,
+        "fail": 17,
+        "lower": 0.15,
+        "upper": 0.15
+      },
+      "answer": {
+        "mean": 0.5,
+        "score_n": 20,
+        "PASS": 10,
+        "FAIL": 10,
+        "UNRESOLVED": 0,
+        "N/A": 0
+      },
+      "answer_accuracy_diagnostic": {
+        "mean": 0.9375,
+        "score_n": 8,
+        "PASS": 6,
+        "FAIL": 2,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "groundedness": {
+        "mean": 0.7723214285714286,
+        "score_n": 8,
+        "PASS": 4,
+        "FAIL": 4,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "citation_validity": {
+        "mean": 1.0,
+        "score_n": 8,
+        "PASS": 8,
+        "FAIL": 0,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "citation_correctness": {
+        "mean": 0.7604166666666666,
+        "score_n": 8,
+        "PASS": 3,
+        "FAIL": 5,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "citation_completeness": {
+        "mean": 0.44791666666666663,
+        "score_n": 8,
+        "PASS": 1,
+        "FAIL": 7,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "citation_pass": {
+        "mean": null,
+        "score_n": 0,
+        "PASS": 1,
+        "FAIL": 7,
+        "UNRESOLVED": 0,
+        "N/A": 12
+      },
+      "evidence_recall": {
+        "mean": 0.4675925925925926,
+        "score_n": 18,
+        "PASS": 5,
+        "FAIL": 13,
+        "UNRESOLVED": 0,
+        "N/A": 2
+      },
+      "latency_ms": {
+        "mean": 3988.984969157491,
+        "p50": 2046.084000123301,
+        "p95": 6771.975966953505
+      },
+      "components": {
+        "changed_answers": 2,
+        "stage_errors": 1,
+        "actions": {
+          "KEEP": 26,
+          "SKIP_REFUSAL": 11,
+          "ERROR_KEEP_PREVIOUS": 1,
+          "ABSTAIN": 2
+        },
+        "mean_c_latency_ms": 2877.4770150000677,
+        "incremental_api_calls_in_generation": 0,
+        "cached_stages": 28
+      },
+      "provenance": {
+        "run_hash": "7113ff8a5dddca34ee399693ce2a8ca0b418a6825921f95cfc0fedb1dcb51398",
+        "evaluation_hash": "411de1edb721110ba8f33575269cd13db099a4afcb662f8619c458259d90cbd9",
+        "judge_prompt_hash": "19648000ab30b93172c44ec328d3ebfc5118f886ada9d4669d155eae3bb409da",
+        "config_hash": "1a15f80c35b87a3a5f94dd07d2de0255f0753b70aef8330382082b709aac0a58"
+      },
+      "paired_vs_c0": {
+        "strict_gains": 0,
+        "strict_losses": 0,
+        "answer_gains": 0,
+        "answer_losses": 0
+      }
+    }
+  },
+  "conservative_cost_cny": 0.5785262
+}

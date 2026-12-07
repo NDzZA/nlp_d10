@@ -1,0 +1,6 @@
+# Preserve C's frozen file bytes across Windows/macOS/Linux checkouts.
+src/c_postprocessing/*.py text eol=lf
+tests/test_c_postprocessing.py text eol=lf
+configs/c_postprocessing*.json text eol=lf
+docs/c_postprocessing.md text eol=lf
+reports/c_postprocessing/* text eol=lf

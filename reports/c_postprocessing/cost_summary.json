@@ -1,0 +1,24 @@
+{
+  "budget_ledger_with_failure_reservations_cny": 36.192663100000004,
+  "successful_usage_peak_price_cny": 22.729558299999997,
+  "providers": {
+    "qwen": {
+      "conservative_cny": 4.4494531,
+      "http_attempts": 1361,
+      "settled_calls": 1359,
+      "settled_usage_cny": 4.4132963,
+      "prompt_tokens": 5042038,
+      "completion_tokens": 140617
+    },
+    "deepseek": {
+      "conservative_cny": 31.74321,
+      "http_attempts": 5337,
+      "settled_calls": 4884,
+      "settled_usage_cny": 18.316262,
+      "prompt_tokens": 6647923,
+      "completion_tokens": 627552
+    }
+  },
+  "cap_cny": 100,
+  "note": "Peak DeepSeek prices; no cache/free-credit discounts. Failed transports keep reservations. Connectivity probes excluded. Console bills authoritative."
+}

@@ -50,7 +50,7 @@ python -m c_postprocessing.runner generate `
   --source outputs/baseline_inputs/a_20261203/dev.jsonl `
   --split dev --variants c0 c1 c2 c3 --confirm-api-calls
 python -m c_postprocessing.runner evaluate `
-  --split dev --variants c0 c1 c2 c3 --confirm-api-calls
+  --split dev --variants c0 c1 c2 c3 --concurrency 2 --confirm-api-calls
 python -m c_postprocessing.report --split dev
 ```
 

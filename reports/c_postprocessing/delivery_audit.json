@@ -118,5 +118,9 @@
   },
   "test_source_commit": "425753891132e63fa034cc015f6d64261444d725",
   "test_used_for_tuning": false,
-  "human_review_completed": false
+  "human_review_completed": true,
+  "human_review_mode": "assisted qualitative case review",
+  "human_review_cases": 8,
+  "human_review_source": "reviews/c_manual_audit_20261208.md",
+  "independent_blind_validation": false
 }

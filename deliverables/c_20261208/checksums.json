@@ -1,0 +1,22 @@
+{
+  "D10_C_code_and_reports.zip": {
+    "bytes": 47855,
+    "sha256": "00dc10dfddf6a2185c650517c4b7be10614534c51525d0312fd1affefd457917"
+  },
+  "D10_C_run_artifacts.zip": {
+    "bytes": 24499439,
+    "sha256": "7aae39bb3de8aed39a78ac20ed42d9e2bda640b275ed5b6977fea557c9d9f520"
+  },
+  "人工抽查_给队友的记录.md": {
+    "bytes": 2947,
+    "sha256": "a5f3e1c694a53258deca378aef64420d7407845797c3c7554250d53379b7cc0c"
+  },
+  "人工抽查_给队友的记录.json": {
+    "bytes": 9469,
+    "sha256": "49af6c148c1ec844a4ec1f912cfb78fa43150767b863ce7ad694814ed0881303"
+  },
+  "先读这里_C交付说明.md": {
+    "bytes": 4282,
+    "sha256": "32c5d03a45633e9a2a2ecab0b009336078f21a072b6f71a9441b46fef07038e9"
+  }
+}
